@@ -1,0 +1,198 @@
+/* ==========================================
+   Bookshelf App - Arjun Hafizd Edition
+   ========================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e3a8a;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --warning: #facc15;
+  --bg: #f9fafb;
+  --text: #1f2937;
+  --white: #ffffff;
+  --radius: 10px;
+  --shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+}
+
+/* Header */
+header {
+  text-align: center;
+  background: var(--primary);
+  color: var(--white);
+  padding: 25px 10px;
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+/* Main Layout */
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Section Titles */
+section h2 {
+  border-left: 5px solid var(--primary);
+  padding-left: 10px;
+  font-size: 1.3rem;
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+}
+
+/* Form Styling */
+form {
+  background: var(--white);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+form div {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  outline: 2px solid var(--primary);
+}
+
+/* Checkbox & Button */
+input[type="checkbox"] {
+  transform: scale(1.2);
+  accent-color: var(--primary);
+}
+
+button {
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: var(--primary-dark);
+  transform: scale(1.03);
+}
+
+/* Book Lists */
+#incompleteBookList,
+#completeBookList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+/* Book Card */
+.book-card {
+  background-color: var(--white);
+  padding: 15px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.book-card h3 {
+  margin: 0 0 8px;
+  color: var(--primary-dark);
+  font-size: 1.1rem;
+}
+
+.book-card p {
+  margin: 3px 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+/* Book Card Buttons */
+.book-card div {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button[data-testid="bookItemIsCompleteButton"] {
+  background-color: var(--accent);
+}
+
+button[data-testid="bookItemIsCompleteButton"]:hover {
+  background-color: #16a34a;
+}
+
+button[data-testid="bookItemDeleteButton"] {
+  background-color: var(--danger);
+}
+
+button[data-testid="bookItemDeleteButton"]:hover {
+  background-color: #dc2626;
+}
+
+button[data-testid="bookItemEditButton"] {
+  background-color: var(--warning);
+  color: #1f2937;
+}
+
+button[data-testid="bookItemEditButton"]:hover {
+  background-color: #eab308;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  main {
+    padding: 0 10px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
